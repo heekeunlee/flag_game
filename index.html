@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>국기 입국 심사대</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="shell" aria-live="polite">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Passport Control Quiz</p>
+            <h1>국기 입국 심사대</h1>
+          </div>
+          <div class="stamp" id="stamp">대기중</div>
+        </header>
+
+        <section class="intro" id="introScreen">
+          <div class="officer" aria-hidden="true">🛂</div>
+          <h2>오늘도 세계 공항은 바쁩니다</h2>
+          <p>
+            국기를 보고 나라를 맞히세요. 틀려도 괜찮습니다. 수하물은
+            가끔 다른 나라에 먼저 도착합니다.
+          </p>
+
+          <div class="controls">
+            <label for="modeSelect">비행 코스</label>
+            <select id="modeSelect">
+              <option value="easy">가벼운 산책</option>
+              <option value="normal" selected>세계 일주</option>
+              <option value="hard">외교부 야근</option>
+            </select>
+          </div>
+
+          <button class="primary" id="startButton">입국 심사 시작</button>
+        </section>
+
+        <section class="game hidden" id="gameScreen">
+          <div class="scoreboard">
+            <div>
+              <span>점수</span>
+              <strong id="score">0</strong>
+            </div>
+            <div>
+              <span>문제</span>
+              <strong id="progress">1/10</strong>
+            </div>
+            <div>
+              <span>콤보</span>
+              <strong id="combo">0</strong>
+            </div>
+          </div>
+
+          <div class="scene">
+            <div class="bubble" id="hostLine">
+              다음 목적지의 국기를 확인하세요. 여권은 제가 들고 있습니다.
+            </div>
+            <div class="flag-card">
+              <div class="flag" id="flagEmoji" role="img" aria-label="국기">🇰🇷</div>
+            </div>
+          </div>
+
+          <div class="answers" id="answers"></div>
+          <div class="feedback" id="feedback">정답을 골라주세요.</div>
+        </section>
+
+        <section class="result hidden" id="resultScreen">
+          <div class="officer" aria-hidden="true">✈️</div>
+          <p class="eyebrow">오늘의 비행 기록</p>
+          <h2 id="rankTitle">세계여행 준비생</h2>
+          <p id="resultCopy"></p>
+          <div class="result-grid">
+            <div>
+              <span>최종 점수</span>
+              <strong id="finalScore">0</strong>
+            </div>
+            <div>
+              <span>정답률</span>
+              <strong id="accuracy">0%</strong>
+            </div>
+          </div>
+          <div class="missed" id="missedBox"></div>
+          <div class="actions">
+            <button class="primary" id="restartButton">새 여정 시작</button>
+            <button class="secondary hidden" id="reviewButton">국기와 화해하기</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
