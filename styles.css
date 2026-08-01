@@ -38,12 +38,12 @@ select {
   min-height: 100vh;
   display: grid;
   place-items: center;
-  padding: 28px;
+  padding: 18px;
 }
 
 .shell {
-  width: min(960px, 100%);
-  min-height: min(760px, calc(100vh - 56px));
+  width: min(1120px, 100%);
+  min-height: min(820px, calc(100vh - 36px));
   background: var(--panel);
   border: 1px solid rgba(216, 224, 234, 0.9);
   border-radius: 8px;
@@ -52,12 +52,12 @@ select {
 }
 
 .topbar {
-  min-height: 104px;
+  min-height: 88px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 20px;
-  padding: 24px 28px;
+  padding: 18px 28px;
   border-bottom: 1px solid var(--line);
   background: #fbfcfe;
 }
@@ -75,6 +75,7 @@ h1,
 h2,
 p {
   margin-top: 0;
+  overflow-wrap: anywhere;
 }
 
 h1 {
@@ -103,7 +104,10 @@ h2 {
 .intro,
 .game,
 .result {
-  padding: 34px 28px;
+  width: 100%;
+  max-width: 100%;
+  padding: 22px 28px;
+  overflow: hidden;
 }
 
 .intro,
@@ -114,6 +118,12 @@ h2 {
   align-items: center;
   justify-content: center;
   text-align: center;
+}
+
+.intro > *,
+.result > *,
+.game > * {
+  max-width: 100%;
 }
 
 .intro p,
@@ -186,13 +196,13 @@ select {
 .scoreboard {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-bottom: 24px;
+  gap: 10px;
+  margin-bottom: 16px;
 }
 
 .scoreboard div,
 .result-grid div {
-  min-height: 76px;
+  min-height: 56px;
   border: 1px solid var(--line);
   border-radius: 8px;
   display: grid;
@@ -210,31 +220,37 @@ select {
 
 .scoreboard strong,
 .result-grid strong {
-  font-size: 1.65rem;
+  font-size: 1.35rem;
 }
 
 .scene {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(220px, 360px);
-  gap: 20px;
+  grid-template-areas:
+    "flag"
+    "host";
+  gap: 12px;
   align-items: stretch;
 }
 
 .bubble {
-  min-height: 172px;
+  grid-area: host;
+  min-height: 64px;
   display: flex;
   align-items: center;
-  padding: 24px;
+  justify-content: center;
+  padding: 14px 20px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: #f8fafc;
-  font-size: clamp(1.1rem, 2.7vw, 1.65rem);
+  font-size: clamp(1rem, 2vw, 1.35rem);
   font-weight: 900;
   line-height: 1.35;
+  text-align: center;
 }
 
 .flag-card {
-  min-height: 172px;
+  grid-area: flag;
+  min-height: clamp(300px, 45vh, 450px);
   display: grid;
   place-items: center;
   border: 1px solid var(--line);
@@ -246,7 +262,7 @@ select {
 }
 
 .flag {
-  font-size: clamp(5.5rem, 18vw, 9rem);
+  font-size: clamp(10rem, 28vw, 20rem);
   line-height: 1;
   filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.13));
 }
@@ -255,12 +271,12 @@ select {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
-  margin-top: 20px;
+  margin-top: 14px;
 }
 
 .answer {
   width: 100%;
-  min-height: 62px;
+  min-height: 58px;
   padding: 10px 14px;
   border: 1px solid var(--line);
   background: #ffffff;
@@ -281,8 +297,8 @@ select {
 }
 
 .feedback {
-  min-height: 52px;
-  margin-top: 16px;
+  min-height: 44px;
+  margin-top: 10px;
   display: grid;
   place-items: center;
   color: var(--muted);
@@ -334,6 +350,7 @@ select {
   }
 
   .shell {
+    width: 100%;
     min-height: calc(100vh - 24px);
   }
 
@@ -345,7 +362,26 @@ select {
   .intro,
   .game,
   .result {
-    padding: 24px 18px;
+    padding: 18px;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  h2 {
+    font-size: 1.55rem;
+    line-height: 1.25;
+  }
+
+  .intro p,
+  .result p {
+    font-size: 0.95rem;
+  }
+
+  .controls {
+    width: 100%;
+    max-width: 320px;
   }
 
   .stamp {
@@ -360,20 +396,27 @@ select {
   }
 
   .scoreboard div {
-    min-height: 68px;
+    min-height: 58px;
   }
 
   .scoreboard strong {
     font-size: 1.25rem;
   }
 
-  .scene,
   .answers {
     grid-template-columns: 1fr;
   }
 
-  .bubble,
   .flag-card {
-    min-height: 142px;
+    min-height: clamp(260px, 43vh, 390px);
+  }
+
+  .bubble {
+    min-height: 60px;
+    padding: 12px 14px;
+  }
+
+  .flag {
+    font-size: clamp(9rem, 46vw, 15rem);
   }
 }
