@@ -29,6 +29,26 @@ const countries = [
   { name: "브루나이", flag: "🇧🇳", level: "hard" },
   { name: "에스와티니", flag: "🇸🇿", level: "hard" },
   { name: "바누아투", flag: "🇻🇺", level: "hard" },
+  { name: "나우루", flag: "🇳🇷", level: "extreme", group: "pacific" },
+  { name: "투발루", flag: "🇹🇻", level: "extreme", group: "pacific" },
+  { name: "미크로네시아", flag: "🇫🇲", level: "extreme", group: "pacific" },
+  { name: "마셜 제도", flag: "🇲🇭", level: "extreme", group: "pacific" },
+  { name: "팔라우", flag: "🇵🇼", level: "extreme", group: "pacific" },
+  { name: "솔로몬 제도", flag: "🇸🇧", level: "extreme", group: "pacific" },
+  { name: "코모로", flag: "🇰🇲", level: "extreme", group: "islands" },
+  { name: "상투메 프린시페", flag: "🇸🇹", level: "extreme", group: "islands" },
+  { name: "카보베르데", flag: "🇨🇻", level: "extreme", group: "islands" },
+  { name: "기니비사우", flag: "🇬🇼", level: "extreme", group: "africa" },
+  { name: "적도 기니", flag: "🇬🇶", level: "extreme", group: "africa" },
+  { name: "지부티", flag: "🇩🇯", level: "extreme", group: "africa" },
+  { name: "에리트레아", flag: "🇪🇷", level: "extreme", group: "africa" },
+  { name: "도미니카", flag: "🇩🇲", level: "extreme", group: "caribbean" },
+  { name: "그레나다", flag: "🇬🇩", level: "extreme", group: "caribbean" },
+  { name: "세인트키츠 네비스", flag: "🇰🇳", level: "extreme", group: "caribbean" },
+  { name: "세인트루시아", flag: "🇱🇨", level: "extreme", group: "caribbean" },
+  { name: "세인트빈센트 그레나딘", flag: "🇻🇨", level: "extreme", group: "caribbean" },
+  { name: "앤티가 바부다", flag: "🇦🇬", level: "extreme", group: "caribbean" },
+  { name: "동티모르", flag: "🇹🇱", level: "extreme", group: "islands" },
 ];
 
 const hostLines = {
@@ -121,19 +141,44 @@ function poolForMode(mode) {
   }
 
   if (mode === "hard") {
-    return countries.filter((country) => country.level !== "easy");
+    return countries.filter((country) => country.level !== "easy" && country.level !== "extreme");
   }
 
-  return countries;
+  if (mode === "extreme") {
+    return countries.filter((country) => country.level === "extreme");
+  }
+
+  return countries.filter((country) => country.level !== "extreme");
+}
+
+function distractorsFor(answer, mode) {
+  if (mode !== "extreme" && answer.level !== "extreme") {
+    return sample(
+      countries.filter((country) => country.name !== answer.name),
+      3,
+    );
+  }
+
+  const extremePool = countries.filter((country) => country.level === "extreme");
+  const sameGroup = extremePool.filter(
+    (country) => country.name !== answer.name && country.group === answer.group,
+  );
+  const backup = extremePool.filter(
+    (country) => country.name !== answer.name && country.group !== answer.group,
+  );
+  const preferred = sample(sameGroup, 3);
+
+  if (preferred.length === 3) {
+    return preferred;
+  }
+
+  return [...preferred, ...sample(backup, 3 - preferred.length)];
 }
 
 function buildQuestions(mode, forcedPool) {
   const pool = forcedPool?.length ? forcedPool : poolForMode(mode);
   return sample(pool, Math.min(10, pool.length)).map((answer) => {
-    const distractors = sample(
-      countries.filter((country) => country.name !== answer.name),
-      3,
-    );
+    const distractors = distractorsFor(answer, mode);
 
     return {
       answer,
